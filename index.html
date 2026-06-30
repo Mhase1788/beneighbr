@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BENEIGHBR - Nachbarschaftshilfe Wien</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #fff;
+  color: #333;
+}
+
+nav {
+  padding: 20px 40px;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+}
+
+.logo span {
+  color: #D946EF;
+}
+
+.nav-links {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333;
+  font-size: 15px;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #D946EF;
+}
+
+.btn {
+  background: #D946EF;
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: background 0.3s;
+}
+
+.btn:hover {
+  background: #c936dc;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  padding: 80px 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+  align-items: center;
+}
+
+.hero-content h1 {
+  font-size: 56px;
+  line-height: 1.2;
+  margin-bottom: 24px;
+  font-weight: 900;
+}
+
+.hero-content h1 span {
+  color: #D946EF;
+}
+
+.hero-content p {
+  font-size: 18px;
+  color: #666;
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+
+.features {
+  list-style: none;
+  margin-bottom: 40px;
+}
+
+.features li {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+  align-items: flex-start;
+}
+
+.features li span:first-child {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.feature-text b {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 15px;
+}
+
+.feature-text p {
+  font-size: 14px;
+  color: #999;
+  margin: 0;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: #000;
+  border: 2px solid #000;
+  padding: 12px 28px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.3s;
+}
+
+.btn-secondary:hover {
+  background: #f5f5f5;
+}
+
+.hero-subtext {
+  font-size: 14px;
+  color: #999;
+}
+
+.hero-image {
+  position: relative;
+  height: 550px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.stats {
+  background: linear-gradient(135deg, #000 0%, #1a1a1a 100%);
+  color: white;
+  padding: 60px 40px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.stat-num {
+  font-size: 48px;
+  font-weight: 900;
+  color: #D946EF;
+  margin-bottom: 8px;
+}
+
+.stat-label {
+  font-size: 15px;
+  opacity: 0.8;
+}
+
+.section {
+  padding: 80px 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-size: 48px;
+  text-align: center;
+  margin-bottom: 60px;
+  font-weight: 900;
+}
+
+.how-section {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+
+.step-card {
+  text-align: center;
+}
+
+.step-number {
+  width: 70px;
+  height: 70px;
+  background: #D946EF;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 28px;
+  margin: 0 auto 20px;
+}
+
+.step-card h3 {
+  font-size: 18px;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.step-card p {
+  font-size: 15px;
+  color: #666;
+  line-height: 1.6;
+}
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 20px;
+}
+
+.category-card {
+  border: 2px solid #f0f0f0;
+  border-radius: 12px;
+  padding: 28px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  background: white;
+}
+
+.category-card:hover {
+  border-color: #D946EF;
+  box-shadow: 0 12px 30px rgba(217, 70, 239, 0.2);
+  transform: translateY(-4px);
+}
+
+.category-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+
+.category-card b {
+  font-size: 15px;
+  display: block;
+  font-weight: 600;
+}
+
+.why-us {
+  background: #f9f9f9;
+  padding: 80px 40px;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 60px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.why-item {
+  display: flex;
+  gap: 30px;
+}
+
+.why-icon {
+  font-size: 52px;
+  flex-shrink: 0;
+}
+
+.why-item h3 {
+  font-size: 22px;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.why-item p {
+  font-size: 15px;
+  color: #666;
+  line-height: 1.7;
+}
+
+.testimonials {
+  background: linear-gradient(135deg, #000 0%, #1a1a1a 100%);
+  color: white;
+  padding: 80px 40px;
+}
+
+.testimonials-title {
+  font-size: 48px;
+  text-align: center;
+  margin-bottom: 60px;
+  font-weight: 900;
+  color: white;
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.testimonial-card {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 32px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s;
+}
+
+.testimonial-card:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-4px);
+}
+
+.testimonial-header {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+  align-items: flex-start;
+}
+
+.testimonial-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.testimonial-info h4 {
+  font-size: 16px;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.testimonial-info p {
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+.testimonial-text {
+  font-size: 15px;
+  line-height: 1.7;
+  opacity: 0.95;
+  margin-bottom: 16px;
+  flex-grow: 1;
+}
+
+.testimonial-rating {
+  display: flex;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.pricing {
+  padding: 80px 40px;
+  background: white;
+}
+
+.pricing-title {
+  font-size: 48px;
+  text-align: center;
+  margin-bottom: 60px;
+  font-weight: 900;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.pricing-card {
+  border: 2px solid #f0f0f0;
+  border-radius: 16px;
+  padding: 40px 32px;
+  text-align: center;
+  transition: all 0.3s;
+}
+
+.pricing-card:hover {
+  border-color: #D946EF;
+  box-shadow: 0 20px 40px rgba(217, 70, 239, 0.15);
+}
+
+.pricing-card.popular {
+  border-color: #D946EF;
+  background: linear-gradient(135deg, rgba(217, 70, 239, 0.05) 0%, rgba(217, 70, 239, 0.02) 100%);
+  transform: scale(1.05);
+}
+
+.pricing-name {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.pricing-price {
+  font-size: 42px;
+  font-weight: 900;
+  color: #D946EF;
+  margin-bottom: 8px;
+}
+
+.pricing-desc {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 32px;
+}
+
+.pricing-features {
+  text-align: left;
+  margin-bottom: 32px;
+  list-style: none;
+}
+
+.pricing-features li {
+  padding: 10px 0;
+  font-size: 14px;
+  color: #666;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.pricing-features li:before {
+  content: "✓ ";
+  color: #D946EF;
+  font-weight: 700;
+  margin-right: 8px;
+}
+
+.pricing-btn {
+  width: 100%;
+  padding: 14px 0;
+  border-radius: 8px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.pricing-card:not(.popular) .pricing-btn {
+  background: #f0f0f0;
+  color: #000;
+}
+
+.pricing-card:not(.popular) .pricing-btn:hover {
+  background: #e0e0e0;
+}
+
+.pricing-card.popular .pricing-btn {
+  background: #D946EF;
+  color: white;
+}
+
+.pricing-card.popular .pricing-btn:hover {
+  background: #c936dc;
+}
+
+.cta {
+  background: linear-gradient(135deg, #D946EF 0%, #9d24d9 100%);
+  color: white;
+  padding: 80px 40px;
+  text-align: center;
+}
+
+.cta h2 {
+  font-size: 48px;
+  margin-bottom: 16px;
+  font-weight: 900;
+}
+
+.cta p {
+  font-size: 18px;
+  margin-bottom: 32px;
+  opacity: 0.95;
+}
+
+footer {
+  background: #000;
+  color: white;
+  padding: 50px 40px;
+  text-align: center;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  font-size: 14px;
+}
+
+footer p {
+  margin-bottom: 12px;
+}
+
+footer a {
+  color: #D946EF;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 1024px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 60px 30px;
+    gap: 40px;
+  }
+  
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .how-section {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .categories-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .testimonials-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .pricing-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .pricing-card.popular {
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 768px) {
+  nav {
+    padding: 16px 20px;
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .nav-links {
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    text-align: center;
+  }
+  
+  .hero-content h1 {
+    font-size: 36px;
+  }
+  
+  .section {
+    padding: 60px 20px;
+  }
+  
+  .section-title {
+    font-size: 32px;
+    margin-bottom: 40px;
+  }
+  
+  .categories-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .pricing-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">beneighbr<span>.</span>at</div>
+  <div class="nav-links">
+    <a href="#how">Wie es funktioniert</a>
+    <a href="#categories">Tasks</a>
+    <a href="#why">Warum uns</a>
+    <a href="#pricing">Preise</a>
+    <button class="btn">Kostenlos starten</button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Schnelle, <span>vertrauenswürdige</span> Nachbarschaftshilfe.</h1>
+    <p>Finde in Minuten verifizierte Nachbarn in deiner Gegend. Oder verdiene Geld, indem du anderen hilfst. Einfach, fair, sicher.</p>
+    
+    <ul class="features">
+      <li>
+        <span>⚡</span>
+        <div class="feature-text">
+          <b>Blitzschnelle Antworten</b>
+          <p>Innerhalb von 15 Minuten Hilfe finden</p>
+        </div>
+      </li>
+      <li>
+        <span>🔒</span>
+        <div class="feature-text">
+          <b>100% Verifizierte Helfer</b>
+          <p>Alle Identitäten überprüft & bewertet</p>
+        </div>
+      </li>
+      <li>
+        <span>💰</span>
+        <div class="feature-text">
+          <b>Fair bezahlt</b>
+          <p>15-20% Gebühren (nicht 30%!)</p>
+        </div>
+      </li>
+    </ul>
+    
+    <div class="hero-buttons">
+      <button class="btn">Jetzt Hilfe finden</button>
+      <button class="btn-secondary">Als Helfer starten</button>
+    </div>
+    
+    <p class="hero-subtext">✓ Kostenlos • ✓ Sicher • ✓ Verifiziert • ✓ In 2 Minuten dabei</p>
+  </div>
+  
+  <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1469571486292-0ba058a3df7b?w=700&h=700&fit=crop" alt="Nachbarschaftshilfe">
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stats-grid">
+    <div>
+      <div class="stat-num">15-20%</div>
+      <div class="stat-label">Fair Gebühren</div>
+    </div>
+    <div>
+      <div class="stat-num">24h</div>
+      <div class="stat-label">Zahlungsgarantie</div>
+    </div>
+    <div>
+      <div class="stat-num">500+</div>
+      <div class="stat-label">Aktive Nachbarn</div>
+    </div>
+    <div>
+      <div class="stat-num">4.9★</div>
+      <div class="stat-label">Durchschnittliche Bewertung</div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="section">
+  <h2 class="section-title">So funktioniert's</h2>
+  <div class="how-section">
+    <div class="step-card">
+      <div class="step-number">1</div>
+      <h3>Anfrage stellen</h3>
+      <p>Schreib einfach in normaler Sprache was du brauchst. Keine komplizierten Formulare.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-number">2</div>
+      <h3>Helfer finden</h3>
+      <p>KI matched dich mit den besten Nachbarn in deiner Nähe – sofort!</p>
+    </div>
+    <div class="step-card">
+      <div class="step-number">3</div>
+      <h3>Zusammenarbeiten</h3>
+      <p>Chat, Video-Call, Zahlung – alles in der App. Sicher & transparent.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-number">4</div>
+      <h3>Bewerten & fertig</h3>
+      <p>Nach der Hilfe bewerten beide. Feedback hilft der Community.</p>
+    </div>
+  </div>
+</section>
+
+<section id="categories" class="section">
+  <h2 class="section-title">Was ist alles möglich?</h2>
+  <div class="categories-grid">
+    <div class="category-card">
+      <div class="category-icon">🛒</div>
+      <b>Einkaufen</b>
+    </div>
+    <div class="category-card">
+      <div class="category-icon">🧹</div>
+      <b>Putzen & Ordnung</b>
+    </div>
+    <div class="category-card">
+      <div class="category-icon">🌿</div>
+      <b>Garten & Balkon</b>
+    </div>
+    <div class="category-card">
+      <div class="category-icon">👶</div>
+      <b>Kinderbetreuung</b>
+    </div>
+    <div class="category-card">
+      <div class="category-icon">💻</div>
+      <b>Tech-Support</b>
+    </div>
+    <div class="category-card">
+      <div class="category-icon">📦</div>
+      <b>Umzüge & Transport</b>
+    </div>
+  </div>
+</section>
+
+<section id="why" class="why-us">
+  <h2 class="section-title">Das unterscheidet uns</h2>
+  <div class="why-grid">
+    <div class="why-item">
+      <div class="why-icon">⚡</div>
+      <div>
+        <h3>Extrem schnell</h3>
+        <p>Du schreibst eine Anfrage. Innerhalb von Minuten (nicht Stunden!) antwortet jemand in deiner Nähe. Keine Wartelisten. Keine Vermittler dazwischen.</p>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">🔐</div>
+      <div>
+        <h3>Maximales Vertrauen</h3>
+        <p>Jeder Helfer ist identitätsgeprüft. Trust Score zeigt Zuverlässigkeit. Alle Bewertungen sind öffentlich. Transparenz statt Überraschungen.</p>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">🧠</div>
+      <div>
+        <h3>Intelligentes Matching</h3>
+        <p>Unsere KI versteht deine Anfrage. Schreib einfach: "Hund um 18h ausführen?" – fertig. Keine Kriterien-Checkboxen nötig.</p>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">💚</div>
+      <div>
+        <h3>Fair & Human</h3>
+        <p>15-20% Gebühren statt 30%. Wir sind Nachbarn, kein Konzern. Jede Frage zählt. Dein Problem ist unser Problem.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <h2 class="testimonials-title">Das sagen echte Nachbarn</h2>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="testimonial-header">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&h=60&fit=crop" alt="Michael" class="testimonial-avatar">
+        <div class="testimonial-info">
+          <h4>Michael, 34</h4>
+          <p>Wien-Josefstadt</p>
+        </div>
+      </div>
+      <p class="testimonial-text">"Ich brauchte unerwartet Hilfe beim Umzug. App geöffnet, Anfrage geschrieben – 20 Minuten später zwei konkrete Angebote. So einfach sollte es überall sein!"</p>
+      <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+    </div>
+    
+    <div class="testimonial-card">
+      <div class="testimonial-header">
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=60&h=60&fit=crop" alt="Linda" class="testimonial-avatar">
+        <div class="testimonial-info">
+          <h4>Linda, 42</h4>
+          <p>Wien-Favoriten</p>
+        </div>
+      </div>
+      <p class="testimonial-text">"Ich helfe jetzt regelmäßig als Helferin – €300-400/Monat zusätzlich! Die Bezahlung ist gerecht. Und BENEIGHBR erklärt mir sogar die Steuersachen. Super!"</p>
+      <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+    </div>
+    
+    <div class="testimonial-card">
+      <div class="testimonial-header">
+        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=60&h=60&fit=crop" alt="Anna" class="testimonial-avatar">
+        <div class="testimonial-info">
+          <h4>Anna, 28</h4>
+          <p>Wien-Margareten</p>
+        </div>
+      </div>
+      <p class="testimonial-text">"Vertrauen ist das Wichtigste. Ich weiß, dass alle Helfer verifiziert sind. Keine Unbekannten in meiner Wohnung. Das gibt mir totale Ruhe."</p>
+      <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="pricing">
+  <h2 class="pricing-title">Preise</h2>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="pricing-name">Kostenlos</div>
+      <div class="pricing-price">€0</div>
+      <div class="pricing-desc">Für alle, die starten möchten</div>
+      <ul class="pricing-features">
+        <li>Alle Tasks verfügbar</li>
+        <li>15-20% Gebühren</li>
+        <li>Chat & Reviews</li>
+        <li>Verifizierung (2 Min)</li>
+      </ul>
+      <button class="pricing-btn">Kostenlos starten</button>
+    </div>
+    
+    <div class="pricing-card popular">
+      <div class="pricing-name">Premium</div>
+      <div class="pricing-price">€9.99</div>
+      <div class="pricing-desc">Für regelmäßige Nutzer</div>
+      <ul class="pricing-features">
+        <li>Alles wie Kostenlos</li>
+        <li>BENEIGHBR zahlt deine SVS</li>
+        <li>Priorität im Matching</li>
+        <li>24h Support</li>
+        <li>Steuerhilfe inklusive</li>
+      </ul>
+      <button class="pricing-btn">Premium starten</button>
+    </div>
+    
+    <div class="pricing-card">
+      <div class="pricing-name">Onboarding Paket</div>
+      <div class="pricing-price">€49.99</div>
+      <div class="pricing-desc">Für Anfänger im Helfen</div>
+      <ul class="pricing-features">
+        <li>Alles wie Premium</li>
+        <li>7-Tage Video-Anleitung</li>
+        <li>Erste 10 Tasks mit Support</li>
+        <li>Steuer-Grundlagen erklärt</li>
+      </ul>
+      <button class="pricing-btn">Paket buchen</button>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Bereit? Los geht's!</h2>
+  <p>Starten ist kostenlos. Verifizierung dauert 2 Minuten. Die nächsten Nachbarn warten schon.</p>
+  <button class="btn" style="font-size: 16px; padding: 14px 40px;">Jetzt kostenlos registrieren</button>
+</section>
+
+<footer>
+  <p>© 2026 BENEIGHBR – Schnelle & Vertrauenswürdige Nachbarschaftshilfe</p>
+  <p>
+    <a href="#">Über uns</a> | 
+    <a href="#">Kontakt</a> | 
+    <a href="#">Sicherheit</a> | 
+    <a href="#">Datenschutz</a> | 
+    <a href="#">AGB</a>
+  </p>
+  <p>Made with ❤️ in Vienna 🇦🇹</p>
+</footer>
+
+</body>
+</html>
